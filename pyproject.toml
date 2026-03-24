@@ -1,0 +1,103 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pybrowser"
+version = "0.1.0"
+description = "A Python headless browser library with built-in MCP server for AI agent tooling — inspired by Lightpanda"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "pybrowser contributors" }]
+keywords = ["browser", "headless", "mcp", "ai-agent", "playwright", "cdp", "automation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    # Core browser engine
+    "playwright>=1.40.0",
+
+    # Lightweight HTTP (no-JS mode)
+    "httpx[http2]>=0.27.0",
+
+    # HTML parsing
+    "lxml>=5.0.0",
+    "html5lib>=1.1",
+    "cssselect>=1.2.0",
+
+    # Content extraction
+    "markdownify>=0.12.0",
+    "trafilatura>=1.8.0",
+    "extruct>=0.17.0",
+    "readability-lxml>=0.8.1",
+
+    # MCP server
+    "fastmcp>=2.0.0",
+
+    # WebSocket (CDP server mode)
+    "websockets>=12.0",
+
+    # Data
+    "pydantic>=2.5.0",
+    "typing-extensions>=4.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-playwright>=0.4.4",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+    "coverage>=7.4.0",
+]
+lite = [
+    # Lightweight mode only — no Playwright (no Chromium)
+    "httpx[http2]>=0.27.0",
+    "lxml>=5.0.0",
+    "html5lib>=1.1",
+    "markdownify>=0.12.0",
+    "trafilatura>=1.8.0",
+    "extruct>=0.17.0",
+    "fastmcp>=2.0.0",
+]
+
+[project.scripts]
+pybrowser = "pybrowser.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/pybrowser"
+Documentation = "https://github.com/your-org/pybrowser/tree/main/docs"
+Repository = "https://github.com/your-org/pybrowser"
+Issues = "https://github.com/your-org/pybrowser/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pybrowser"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
